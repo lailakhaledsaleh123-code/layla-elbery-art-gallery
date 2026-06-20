@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — Layla el bery</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="site-data.js"></script>
+  <script src="app.js"></script>
+</head>
+<body data-page="admin">
+  <header class="site-header">
+      <div class="brand">
+      <a id="siteTitleLink" href="index.html">Layla el bery</a>
+    </div>
+    <nav class="main-nav">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Gallery</a>
+      <a href="commissions.html">Commissions</a>
+      <a href="about.html">Studio</a>
+      <a href="admin.html">Admin</a>
+    </nav>
+  </header>
+
+  <main class="admin-page">
+    <section class="page-hero">
+      <div>
+        <h1>Admin Dashboard</h1>
+        <p>Enter the password to edit the website content directly.</p>
+      </div>
+    </section>
+
+    <div id="passwordGate" class="password-gate">
+      <div class="password-card">
+        <h2>Enter Admin Password</h2>
+        <p>Use the correct password to unlock editing access.</p>
+        <input id="adminPassword" type="password" placeholder="Password">
+        <button id="unlockButton" class="button">Unlock</button>
+        <p id="passwordError" class="password-error"></p>
+      </div>
+    </div>
+
+    <div id="adminControls" class="admin-content hidden">
+      <section class="admin-section">
+        <h2>Site Settings</h2>
+        <div class="admin-field">
+          <label>Site Name</label>
+          <input id="adminSiteName" type="text">
+        </div>
+        <div class="admin-field">
+          <label>Hero label</label>
+          <input id="adminHeroLabel" type="text">
+        </div>
+        <div class="admin-field">
+          <label>Home title</label>
+          <input id="adminHomeTitle" type="text">
+        </div>
+        <div class="admin-field">
+          <label>Home subtitle</label>
+          <textarea id="adminHomeSubtitle" rows="3"></textarea>
+        </div>
+        <div class="admin-field">
+          <label>CTA button text</label>
+          <input id="adminHeroCtaText" type="text">
+        </div>
+        <div class="admin-field">
+          <label>CTA button URL</label>
+          <input id="adminHeroCtaHref" type="text">
+        </div>
+        <div class="admin-field">
+          <label>Featured section title</label>
+          <input id="adminFeaturedTitle" type="text">
+        </div>
+        <div class="admin-field">
+          <label>Featured section subtitle</label>
+          <textarea id="adminFeaturedSubtitle" rows="3"></textarea>
+        </div>
+        <div class="admin-field">
+          <label>Commissions CTA text</label>
+          <input id="adminCommissionsCta" type="text">
+        </div>
+        <div class="admin-field">
+          <label>Commissions CTA URL</label>
+          <input id="adminCommissionsCtaHref" type="text">
+        </div>
+        <div class="admin-field">
+          <label>Shop title</label>
+          <input id="adminShopTitle" type="text">
+        </div>
+        <div class="admin-field">
+          <label>Shop description</label>
+          <textarea id="adminShopDescription" rows="3"></textarea>
+        </div>
+        <div class="admin-field">
+          <label>Shop categories</label>
+          <textarea id="adminShopCategories" rows="4" placeholder="One category per line"></textarea>
+        </div>
+        <div class="admin-field">
+          <label>Commissions title</label>
+          <input id="adminCommissionsTitle" type="text">
+        </div>
+        <div class="admin-field">
+          <label>Commissions description</label>
+          <textarea id="adminCommissionsText" rows="3"></textarea>
+        </div>
+        <div class="admin-field">
+          <label>About page title</label>
+          <input id="adminAboutTitle" type="text">
+        </div>
+        <div class="admin-field">
+          <label>About page paragraphs</label>
+          <textarea id="adminAboutParagraphs" rows="6" placeholder="Separate paragraphs with a blank line"></textarea>
+        </div>
+        <div class="admin-field">
+          <label>Commissions page title</label>
+          <input id="adminPageCommissionsTitle" type="text">
+        </div>
+        <div class="admin-field">
+          <label>Commissions page description</label>
+          <textarea id="adminPageCommissionsDescription" rows="3"></textarea>
+        </div>
+        <div class="admin-field">
+          <label>Commission steps</label>
+          <textarea id="adminCommissionSteps" rows="6" placeholder="Step title | Step description\nStep title | Step description"></textarea>
+        </div>
+        <div class="admin-field">
+          <label>Meta page title</label>
+          <input id="adminMetaTitle" type="text">
+        </div>
+        <div class="admin-field">
+          <label>Meta description</label>
+          <textarea id="adminMetaDescription" rows="3"></textarea>
+        </div>
+        <div class="admin-field">
+          <label>Meta keywords</label>
+          <textarea id="adminMetaKeywords" rows="2"></textarea>
+        </div>
+        <div class="admin-field">
+          <label>OG title</label>
+          <input id="adminOgTitle" type="text">
+        </div>
+        <div class="admin-field">
+          <label>OG description</label>
+          <textarea id="adminOgDescription" rows="3"></textarea>
+        </div>
+        <div class="admin-field">
+          <label>Footer text</label>
+          <textarea id="adminFooterText" rows="3"></textarea>
+        </div>
+      </section>
+
+      <section class="admin-section">
+        <div class="admin-section-header">
+          <h2>Products</h2>
+          <button id="addProductButton" class="button">Add Product</button>
+        </div>
+        <div id="productEditor" class="product-editor"></div>
+      </section>
+
+      <div class="admin-actions">
+        <button id="saveAdmin" class="button">Save Changes</button>
+        <button id="resetAdmin" type="button" class="button button-secondary">Reset to Defaults</button>
+        <button id="downloadBackup" type="button" class="button">Download Backup</button>
+        <button id="importBackupBtn" type="button" class="button">Upload Backup</button>
+        <input id="importBackupInput" type="file" accept="application/json" style="display:none">
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <h3 id="footerSiteName">Layla el bery</h3>
+      <p id="footerText">A curated studio bringing original paintings and limited edition prints to collectors worldwide.</p>
+    </div>
+    <div>
+      <h4>Navigation</h4>
+      <a href="index.html">Home</a>
+      <a href="shop.html">Gallery</a>
+      <a href="commissions.html">Commissions</a>
+      <a href="about.html">Studio</a>
+      <a href="admin.html">Admin</a>
+    </div>
+    <div>
+      <h4>Connect</h4>
+      <span>Instagram</span>
+      <span>Pinterest</span>
+      <span>Newsletter</span>
+      <span>Contact</span>
+    </div>
+    <div class="footer-copy">© 2026 Layla el bery. All rights reserved.</div>
+  </footer>
+</body>
+</html>

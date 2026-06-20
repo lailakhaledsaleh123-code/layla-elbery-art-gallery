@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery — Layla el bery</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="site-data.js"></script>
+  <script src="app.js"></script>
+</head>
+<body data-page="shop">
+  <header class="site-header">
+      <div class="brand">
+      <a id="siteTitleLink" href="index.html">Layla el bery</a>
+    </div>
+    <nav class="main-nav">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Gallery</a>
+      <a href="commissions.html">Commissions</a>
+      <a href="about.html">Studio</a>
+      <button id="cartToggle" class="cart-icon">
+        🛒 <span id="cartCount" class="cart-badge">0</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Cart Sidebar Modal -->
+  <div id="cartModal" class="cart-modal">
+    <div class="cart-content">
+      <div class="cart-header">
+        <h2>Shopping Cart</h2>
+        <button id="closeCart" class="close-btn">&times;</button>
+      </div>
+      <div id="cartItems" class="cart-items"></div>
+      <div class="cart-footer">
+        <div class="cart-total">
+          <strong>Total:</strong>
+          <span id="cartTotalPrice">$0.00</span>
+        </div>
+        <button id="checkoutBtn" class="checkout-btn">Proceed to Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div id="checkoutModal" class="checkout-modal">
+    <div class="payment-box">
+  <h3>Pay with Instapay</h3>
+  <p class="sub">Transfer to the details below:</p>
+
+  <div class="instapay-info">
+    <p><strong>Name:</strong> Layla Khaled</p>
+    <p><strong>Instapay ID:</strong> lailakhaledmohamed@instapay</p>
+    <p><strong>Phone:</strong> 01068267375</p>
+  </div>
+
+  <p class="note">After payment, send screenshot on WhatsApp to confirm order.</p>
+</div>
+    <div class="checkout-content">
+      <div class="checkout-header">
+        <h2>Checkout</h2>
+        <button id="closeCheckout" class="close-btn">&times;</button>
+      </div>
+      <form id="checkoutForm" class="checkout-form">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="customerName" required>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="customerEmail" required>
+        </div>
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="tel" id="customerPhone" required>
+        </div>
+        <div class="form-group">
+          <label>Address</label>
+          <textarea id="customerAddress" required></textarea>
+        </div>
+        <div class="order-summary">
+          <h3>Order Summary</h3>
+          <div id="orderSummary"></div>
+          <div class="summary-total">
+            <strong>Total: <span id="checkoutTotal">$0.00</span></strong>
+          </div>
+        </div>
+        <button id="stripeCheckoutBtn" type="button" class="payment-btn">Pay with Stripe</button>
+      </form>
+    </div>
+  </div>
+
+  <main data-page="shop">
+    <section class="page-hero">
+      <div>
+        <h1 id="shopTitle">Gallery</h1>
+        <p id="shopDescription">Browse the complete collection of original paintings and limited edition prints.</p>
+      </div>
+      <div class="hero-actions" id="shopTags">
+      </div>
+    </section>
+
+    <section class="art-grid shop-grid" id="shopProductList">
+      <article class="art-card">
+        <a href="artwork-11.html" class="art-image art-image-1"></a>
+        <div class="art-details">
+          <a class="art-title" href="artwork-11.html">The White Swan's Lament</a>
+          <span class="price">$600</span>
+          <p>Layla el bery</p>
+        </div>
+      </article>
+
+      <article class="art-card">
+        <a href="artwork-12.html" class="art-image art-image-2"></a>
+        <div class="art-details">
+          <a class="art-title" href="artwork-12.html">Black cat × starry night vibes</a>
+          <span class="price">$600</span>
+          <p>Layla el bery</p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <h3 id="footerSiteName">Layla el bery</h3>
+      <p id="footerText">A curated studio bringing original paintings and limited edition prints to collectors worldwide.</p>
+    </div>
+    <div>
+      <h4>Navigation</h4>
+      <a href="index.html">Home</a>
+      <a href="shop.html">Gallery</a>
+      <a href="commissions.html">Commissions</a>
+      <a href="about.html">Studio</a>
+    </div>
+    <div>
+      <h4>Connect</h4>
+      <span>Instagram</span>
+      <span>Pinterest</span>
+      <span>Newsletter</span>
+      <span>Contact</span>
+    </div>
+    <div class="footer-copy">© 2026 Layla el bery. All rights reserved.</div>
+  </footer>
+</body>
+</html>

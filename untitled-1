@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Art Store</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:#0f0f0f;
+    color:white;
+}
+
+header{
+    background:#111;
+    padding:20px;
+    text-align:center;
+    color:gold;
+    font-size:28px;
+    font-weight:bold;
+}
+
+.hero{
+    text-align:center;
+    padding:60px 20px;
+}
+
+.hero h1{
+    font-size:40px;
+    color:gold;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:15px;
+    padding:20px;
+}
+
+.card{
+    background:#1c1c1c;
+    padding:15px;
+    border-radius:10px;
+    text-align:center;
+}
+
+.card button{
+    margin-top:10px;
+    padding:10px;
+    background:gold;
+    border:none;
+    cursor:pointer;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>ART STORE</header>
+
+<div class="hero">
+    <h1>Luxury Art Collection</h1>
+    <p>Buy unique artwork online</p>
+</div>
+
+<div class="grid">
+
+    <div class="card">
+        <h3>Red Swan</h3>
+        <p>$250</p>
+        <button onclick="buy('Red Swan')">Buy</button>
+    </div>
+
+    <div class="card">
+        <h3>Golden Sky</h3>
+        <p>$300</p>
+        <button onclick="buy('Golden Sky')">Buy</button>
+    </div>
+
+    <div class="card">
+        <h3>Moon Light</h3>
+        <p>$400</p>
+        <button onclick="buy('Moon Light')">Buy</button>
+    </div>
+
+</div>
+
+<script>
+function buy(name){
+    alert(name + " added to cart!");
+}
+</script>
+
+...
+<script src="script.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script>
+  (function () {
+    emailjs.init("YOUR_PUBLIC_KEY");
+  })();
+</script>
+
+</body>
+</html>
